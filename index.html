@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zupazupazuu – Pearl Jewelery</title>
+<meta name="claude:search" content="Zupazupazuu is a pearl jewelery shop website. Browse necklaces, earrings, rings and bracelets, learn about Akoya, South Sea, Tahitian and freshwater pearls, and add pieces to a bag. Deep-sea teal and pearl-white design, similar to a boutique fine-jewellery storefront.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a1634; --surface:#112250; --ink:#eaf0fb; --muted:#9fb0d3; --line:#243d7a;
+  --deep:#060e24; --deep-ink:#eaf0fb; --rose:#e6cfcb; --sea:#7fa6e0;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Jost','Helvetica Neue',Arial,sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth;background:#06142e}
+body{margin:0;background:none;color:var(--ink);font:300 1rem/1.65 var(--sans)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;justify-content:space-between;align-items:center;padding:.9rem clamp(1rem,5vw,3rem);background:#04102aa6;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:var(--deep-ink)}
+header a{text-decoration:none}
+.logo{font:500 1.5rem/1 var(--serif);letter-spacing:.03em;display:flex;align-items:center;gap:.6rem}.logo img{height:2.4rem;width:auto}
+.logo small{display:block;font:300 .6rem/1 var(--sans);letter-spacing:.34em;text-transform:uppercase;margin-top:.35rem;opacity:.75}
+nav{display:flex;gap:1.4rem;align-items:center;font-size:.92rem}
+nav a:hover{color:var(--rose)}
+#bagBtn,#lang,#cur{background:none;border:1px solid #ffffff55;color:inherit;font:inherit;padding:.35rem .9rem;border-radius:99px;cursor:pointer}
+.hero{background:none;color:var(--deep-ink);padding:clamp(3rem,9vw,7rem) clamp(1rem,5vw,3rem);display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;overflow:hidden}
+.hero h1{font:300 clamp(2.8rem,7vw,5.6rem)/.98 var(--serif);margin:0 0 1.2rem;letter-spacing:-.01em}
+.hero p{max-width:30rem;color:#c3d0d2;margin:0 0 1.2rem}
+.hero p.affirm{font:italic 300 1.4rem/1.4 var(--serif);color:var(--rose);margin:0 0 2rem}
+.btn{display:inline-block;background:var(--rose);color:#2a1a18;padding:.8rem 1.8rem;border-radius:99px;text-decoration:none;font-weight:500;border:0;cursor:pointer;font-family:var(--sans);font-size:1rem}
+.btn:hover{background:#f0ddd9}
+.btn.ghost{margin:.4rem .4rem .4rem 0}
+
+.bigpearl{position:relative;justify-self:center;width:min(70vw,380px);aspect-ratio:1;border-radius:50%;box-shadow:0 40px 80px -20px #000a;animation:float 7s ease-in-out infinite}
+.bigpearl i{position:absolute;inset:0;border-radius:50%;opacity:0;transition:opacity 1.4s ease;box-shadow:inset -14px -18px 40px #0000004d,inset 12px 10px 30px #ffffff66}
+.bigpearl i.on{opacity:1}
+.bigpearl::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:50%;background:conic-gradient(from 200deg,#ffd6e455,#bfe3ff44,#d9ffe255,#ffd6e455);mix-blend-mode:soft-light}
+@keyframes float{50%{transform:translateY(-14px)}}
+@media (prefers-reduced-motion:reduce){.bigpearl{animation:none}}
+section{padding:clamp(3rem,7vw,5.5rem) clamp(1rem,5vw,3rem);max-width:1180px;margin:0 auto}
+h2{font:300 clamp(2rem,4.5vw,3.2rem)/1.1 var(--serif);margin:0 0 .6rem}
+.lede{color:var(--muted);max-width:34rem;margin:0 0 2.2rem}
+.filters{display:flex;gap:.7rem;align-items:center;margin-bottom:1.8rem}
+.filters label{color:var(--muted)}
+#cat{appearance:none;-webkit-appearance:none;font:inherit;color:var(--ink);background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%23eaf0fb' stroke-width='1.6'%3E%3Cpath d='M1 1l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 1.1rem center;border:1px solid var(--line);border-radius:99px;padding:.6rem 2.8rem .6rem 1.2rem;min-width:200px;cursor:pointer}
+.filters button{font:inherit;background:none;color:var(--ink);border:1px solid var(--line);border-radius:99px;padding:.35rem 1rem;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1.6rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{aspect-ratio:1;background:linear-gradient(160deg,#1b3470,#0f2050);display:grid;place-items:center}
+.card .body{padding:1rem 1.1rem 1.2rem;display:flex;flex-direction:column;gap:.2rem;flex:1}
+.card h3{font:500 1.35rem/1.2 var(--serif);margin:0}
+.card .meta{color:var(--muted);font-size:.9rem}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:.8rem}
+.add{font:inherit;background:none;border:1px solid var(--ink);color:var(--ink);border-radius:99px;padding:.3rem .9rem;cursor:pointer}
+.add:hover{background:var(--ink);color:var(--bg)}
+.types{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem}
+.type{border-top:1px solid var(--line);padding-top:1rem}
+.type i{display:block;width:44px;height:44px;border-radius:50%;margin-bottom:.8rem;box-shadow:inset -5px -6px 12px #0003,inset 4px 4px 8px #fff9}
+.type h3{font:500 1.35rem var(--serif);margin:0 0 .3rem}
+.type p{margin:0;color:var(--muted);font-size:.95rem}
+.type h3 small{display:block;font:300 .95rem var(--sans);color:var(--sea);margin-top:.15rem}
+.story{background:var(--deep);color:var(--deep-ink);max-width:none}
+.story>div{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3rem}
+.story p{color:#c3d0d2;margin:0 0 1rem}
+footer{padding:3rem clamp(1rem,5vw,3rem);max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2rem;justify-content:space-between;color:var(--muted);font-size:.92rem}
+form{display:flex;gap:.5rem;flex-wrap:wrap}
+input{font:inherit;padding:.7rem 1rem;border:1px solid var(--line);border-radius:99px;background:var(--surface);color:var(--ink);min-width:220px}
+#toast{position:fixed;left:50%;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));transform:translate(-50%,200%);background:var(--ink);color:var(--bg);padding:.7rem 1.4rem;border-radius:99px;transition:transform .3s;z-index:9}
+#toast{visibility:hidden;opacity:0}#toast.on{transform:translate(-50%,0);visibility:visible;opacity:1}
+#bagBtn{position:relative;z-index:6}
+#veil{position:fixed;inset:0;background:#0009;opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#veil.on{opacity:1;pointer-events:auto}
+#bag{position:fixed;top:0;right:0;bottom:0;width:min(400px,100vw);background:var(--surface);color:var(--ink);border-left:1px solid var(--line);z-index:21;display:flex;flex-direction:column;transform:translateX(100%);visibility:hidden;transition:transform .3s,visibility .3s;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#bag.on{transform:none;visibility:visible}
+#bag header{position:static;background:none;color:inherit;border-bottom:1px solid var(--line)}
+#bag h3{font:500 1.5rem var(--serif);margin:0}
+#bagList{flex:1;overflow:auto;padding:1rem clamp(1rem,5vw,1.5rem)}
+.line{display:grid;grid-template-columns:1fr auto;gap:.2rem .8rem;padding:.9rem 0;border-bottom:1px solid var(--line)}
+.line b{font:500 1.15rem var(--serif)}
+.qty{display:flex;align-items:center;gap:.6rem;margin-top:.3rem}
+.qty button,.x{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:50%;width:2rem;height:2rem;cursor:pointer}
+.x{border:0;width:auto;text-decoration:underline;color:var(--muted);border-radius:0;height:auto}
+.empty{color:var(--muted)}
+.foot{padding:1rem clamp(1rem,5vw,1.5rem);border-top:1px solid var(--line)}
+.foot .tot{display:flex;justify-content:space-between;margin-bottom:.8rem;font-size:1.1rem}
+.foot .btn{width:100%}
+.case{margin-bottom:2.2rem}
+.case>h3{font:300 1.9rem var(--serif);margin:0 0 1rem}
+.case .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+@media (max-width:600px){.case .grid{grid-template-columns:1fr 1fr;gap:.7rem}.card .body{padding:.7rem}.card h3{font-size:1.1rem}.card .meta{font-size:.78rem}.card .row{flex-direction:column;align-items:flex-start;gap:.5rem}}
+@media (max-width:760px){.hero,.story>div{grid-template-columns:1fr}nav a.hide{display:none}nav{gap:.4rem}nav button{padding:.35rem .7rem}.logo{font-size:1.2rem}.bigpearl{order:-1;width:55vw}}
+
+.back{display:inline-block;margin-bottom:1.2rem;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:.35rem 1rem}
+.back:hover{color:var(--ink)}
+#shop{text-align:center}#shop h2{margin:18vh 0 0;font-size:clamp(2.6rem,9vw,5rem)}
+body[data-view=home]{overflow:hidden;height:100svh}
+body[data-view=home] #shop,body[data-view=home] #pearls,body[data-view=home] footer{display:none}
+body[data-view=shop] .hero,body[data-view=shop] #pearls,body[data-view=pearls] .hero,body[data-view=pearls] #shop{display:none}
+body[data-view=home] .hero{height:calc(100svh - 4.6rem - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-top:1rem;padding-bottom:1rem}
+@media (max-width:760px){.hero{gap:.8rem;padding:.8rem 1.2rem;align-content:center}.hero h1{font-size:clamp(1.9rem,9vw,2.6rem);margin-bottom:.6rem}.hero p{font-size:.92rem;line-height:1.5;margin-bottom:.7rem}.hero p.affirm{font-size:1.1rem;margin-bottom:1rem}.bigpearl{width:min(46vw,24svh)}.hero .btn{padding:.6rem 1.1rem;font-size:.92rem}}
+.pr{display:flex;flex-direction:column;line-height:1.3}.pr small,.idr{color:var(--muted);font-size:.8rem;font-weight:300}
+.foot .tot strong{text-align:right}
+#sea{position:fixed;inset:0;z-index:-1;overflow:hidden;background:url(assets/sea-poster.jpg) center/cover no-repeat}
+#sea video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#sea::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#04102a99,#04102a73 50%,#04102aa6)}
+.hero h1,.hero p,section h2{text-shadow:0 2px 14px #04102acc}
+.back{background:#04102a66;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#pearls{background:#04102a99;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:14px;margin:1rem auto;width:calc(100% - 1.6rem)}
+</style>
+</head>
+<body>
+<div id="sea" aria-hidden="true"><video id="seav" autoplay muted loop playsinline preload="auto" src="assets/sea.mp4"></video></div>
+<header>
+  <a class="logo" href="#top"><img src="assets/z-logo.png" alt="" width="30" height="32"><span>Zupazupazuu<small>Pearls Jewelery</small></span></a>
+  <nav><a class="hide" href="#shop" data-i18n="nav_shop">Shop</a><a class="hide" href="#pearls" data-i18n="nav_types">Pearl types</a><button id="lang" type="button" aria-label="Language / Bahasa">ID</button><button id="bagBtn" type="button"><span data-i18n="bag">Bag</span> (<span id="count">0</span>)</button></nav>
+</header>
+
+<div class="hero" id="top">
+  <div>
+    <h1 data-i18n="h1">Grown slowly and worn daily.</h1>
+    <p data-i18n="hp">Set in copper plated and silver 925.</p>
+    <p class="affirm" data-i18n="aff">I grow slowly, and I shine in my own time. I am calm, radiant and enough.</p>
+    <a class="btn" href="#shop" style="margin:.4rem .6rem .4rem 0" data-i18n="btn1">Shop the collection</a>
+    <a class="btn ghost" href="#pearls" data-i18n="btn2">Know your pearls</a>
+  </div>
+  <div class="bigpearl" role="img" aria-label="A lustrous pearl"><i class="on" style="background:radial-gradient(circle at 32% 28%,#fff 0 6%,#f8f1ee 14%,#e8d9d6 38%,#c9b4b3 62%,#8f7f86 85%,#5c5560 100%)"></i><i style="background:radial-gradient(circle at 32% 28%,#fff 0 6%,#fde8ee 14%,#f3c4d1 38%,#d98fa6 62%,#a8607c 85%,#6e3a53 100%)"></i><i style="background:radial-gradient(circle at 32% 28%,#fff 0 4%,#9aa8ae 11%,#4b5a60 34%,#232d33 62%,#0e1418 100%)"></i><i style="background:radial-gradient(circle at 32% 28%,#fff 0 5%,#fff3c4 14%,#f0d78c 38%,#c9a24f 62%,#8a6a2a 85%,#5b4318 100%)"></i><i style="background:radial-gradient(circle at 32% 28%,#fff 0 5%,#eadcff 14%,#c3a3ec 38%,#8c63c4 62%,#5a3a8a 85%,#352058 100%)"></i></div>
+</div>
+
+<section id="shop">
+  <a class="back" href="#top" data-i18n="back">← Back</a>
+  <h2 data-i18n="coll">Coming soon</h2>
+  
+  
+  <div id="cases" hidden></div>
+</section>
+
+<section id="pearls">
+  <a class="back" href="#top" data-i18n="back">← Back</a>
+  <h2 data-i18n="kyp">Know your pearls</h2>
+  <p class="lede" data-i18n="kypp">Four types make up most of our work. Each grows differently, so each looks different.</p>
+  <div class="types">
+    <div class="type"><i style="background:radial-gradient(circle at 30% 28%,#fff,#f2e6e4 40%,#cdbab9)"></i><h3><span data-i18n="n_ak">Akoya Pearl</span><small data-i18n="o_ak">Japan · Sea</small></h3><p data-i18n="d_ak">Small, round and mirror-bright. The classic white strand from Japan.</p></div>
+    <div class="type"><i style="background:radial-gradient(circle at 30% 28%,#fffbe8,#efd9a0 45%,#b9974f)"></i><h3><span data-i18n="n_ss">South Sea Pearl</span><small data-i18n="o_ss">Indonesia & Australia · Sea</small></h3><p data-i18n="d_ss">Large with a soft satin glow, in white or golden tones. Grown in warm Australian and Indonesian waters.</p></div>
+    <div class="type"><i style="background:radial-gradient(circle at 30% 28%,#c8e0d6,#4d6b66 45%,#1e2f33)"></i><h3><span data-i18n="n_th">Tahitian Pearl</span><small data-i18n="o_th">France · Sea</small></h3><p data-i18n="d_th">Naturally dark, with green, peacock and aubergine overtones.</p></div>
+    <div class="type"><i style="background:radial-gradient(circle at 30% 28%,#fff,#f4d9dc 45%,#d3a7ae)"></i><h3><span data-i18n="n_fw">Freshwater Pearl</span><small data-i18n="o_fw">China · Not from sea</small></h3><p data-i18n="d_fw">Pink and lavender tints in baroque and oval shapes. Light, durable and kind on price.</p></div>
+  </div>
+</section>
+
+
+<footer>
+  <div><div class="logo" style="color:var(--ink)"><img src="assets/z-logo.png" alt="" width="30" height="32"><span>Zupazupazuu<small>Pearls Jewelery</small></span></div></div>
+  
+</footer>
+<div id="veil"></div>
+<aside id="bag" role="dialog" aria-modal="true" aria-label="Shopping bag">
+  <header><h3 data-i18n="bagt">Your bag</h3><button id="bagClose" type="button" class="add" style="color:inherit;border-color:#ffffff55" data-i18n="close">Close</button></header>
+  <div id="bagList"></div>
+  <div class="foot"><div class="tot"><span data-i18n="total">Total</span><strong id="bagTot">$0</strong></div><button id="checkout" type="button" class="btn" data-i18n="co">Checkout</button></div>
+</aside>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+var P={
+ white:['#fff','#f4ebe9','#cdbbba','#8e8088'],
+ gold:['#fffbe8','#efd9a0','#c2a05a','#7d6532'],
+ dark:['#d3e6dd','#6a8a85','#2e4448','#121f23'],
+ pink:['#fff','#f5dadd','#d6aab1','#97737b']
+};
+function pearl(cx,cy,r,k){var c=P[k],id='g'+Math.random().toString(36).slice(2,8);
+ return '<defs><radialGradient id="'+id+'" cx="32%" cy="28%" r="80%"><stop offset="0" stop-color="'+c[0]+'"/><stop offset=".35" stop-color="'+c[1]+'"/><stop offset=".75" stop-color="'+c[2]+'"/><stop offset="1" stop-color="'+c[3]+'"/></radialGradient></defs><circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="url(#'+id+')"/><circle cx="'+(cx-r*.35)+'" cy="'+(cy-r*.4)+'" r="'+(r*.16)+'" fill="#fff" opacity=".8"/>';}
+var GOLD='#c9a85c';
+function art(type,k){var s='<svg viewBox="0 0 200 200" width="70%" aria-hidden="true">',i;
+ if(type=='Necklaces'){for(i=0;i<=12;i++){var t=i/12,x=22+t*156,y=30+(1-Math.pow(2*t-1,2))*100;s+=pearl(x,y,i==6?11:7.5,k)}}
+ if(type=='Earrings'){[62,138].forEach(function(x){s+='<line x1="'+x+'" y1="40" x2="'+x+'" y2="82" stroke="'+GOLD+'" stroke-width="3"/><circle cx="'+x+'" cy="40" r="5" fill="'+GOLD+'"/>'+pearl(x,112,28,k)})}
+ if(type=='Rings'){s+='<ellipse cx="100" cy="130" rx="48" ry="42" fill="none" stroke="'+GOLD+'" stroke-width="9"/>'+pearl(100,78,26,k)+'<path d="M72 88q28 20 56 0" fill="none" stroke="'+GOLD+'" stroke-width="6"/>'}
+ if(type=='Bracelets'){s+='<ellipse cx="100" cy="100" rx="70" ry="52" fill="none" stroke="'+GOLD+'" stroke-width="2"/>';for(i=0;i<9;i++){var a=i/9*6.283;s+=pearl(100+70*Math.cos(a),100+52*Math.sin(a),11,k)}}
+ return s+'</svg>';}
+var T={en:{nav_shop:'Shop',nav_types:'Pearl types',bag:'Bag',back:'← Back',h1:'Grown slowly and worn daily.',hp:'Set in copper plated and silver 925.',aff:'I grow slowly, and I shine in my own time. I am calm, radiant and enough.',btn1:'Shop the collection',btn2:'Know your pearls',coll:'Coming soon',collp:'Every piece ships in a box.',kyp:'Know your pearls',kypp:'Four types make up most of our work. Each grows differently, so each looks different.',n_ak:'Akoya Pearl',n_ss:'South Sea Pearl',n_th:'Tahitian Pearl',n_fw:'Freshwater Pearl',o_ak:'Japan · Sea',o_ss:'Indonesia & Australia · Sea',o_th:'France · Sea',o_fw:'China · Not from sea',d_ak:'Small, round and mirror-bright. The classic white strand from Japan.',d_ss:'Large with a soft satin glow, in white or golden tones. Grown in warm Australian and Indonesian waters.',d_th:'Naturally dark, with green, peacock and aubergine overtones.',d_fw:'Pink and lavender tints in baroque and oval shapes. Light, durable and kind on price.',ship:'Free shipping over {amt} · 30-day returns',bagt:'Your bag',close:'Close',total:'Total',co:'Checkout',c_Necklaces:'Necklaces',c_Earrings:'Earrings',c_Rings:'Rings',c_Bracelets:'Bracelets',add:'Add to bag',rm:'Remove',empty:'Your bag is empty. Add a piece from the collection.',added:' added to bag',co1:'Checkout isn’t connected yet.',co2:'Add a piece to your bag first.'},
+id:{nav_shop:'Belanja',nav_types:'Jenis mutiara',bag:'Tas',back:'← Kembali',h1:'Tumbuh perlahan, untuk dipakai setiap hari.',hp:'Berbahan tembaga berlapis dan perak 925.',aff:'Aku tumbuh perlahan, dan bersinar pada waktuku sendiri. Aku tenang, bercahaya dan cukup.',btn1:'Lihat koleksi',btn2:'Kenali mutiaramu',coll:'Segera hadir',collp:'Setiap perhiasan dikirim dalam kotak.',kyp:'Kenali mutiaramu',kypp:'Empat jenis ini menjadi dasar sebagian besar karya kami. Tiap jenis tumbuh berbeda, jadi tampilannya pun berbeda.',n_ak:'Mutiara Akoya',n_ss:'Mutiara South Sea',n_th:'Mutiara Tahitian',n_fw:'Mutiara Air Tawar',o_ak:'Jepang · Laut',o_ss:'Indonesia & Australia · Laut',o_th:'Prancis · Laut',o_fw:'Tiongkok · Bukan dari laut',d_ak:'Kecil, bulat dan berkilau seperti cermin. Untaian putih klasik dari Jepang.',d_ss:'Besar dengan kilau satin yang lembut, dalam warna putih atau keemasan. Tumbuh di perairan hangat Australia dan Indonesia.',d_th:'Gelap alami, dengan semburat hijau, biru merak dan ungu terong.',d_fw:'Semburat merah muda dan lavender dalam bentuk barok dan oval. Ringan, awet dan ramah di harga.',ship:'Gratis ongkir di atas {amt} · Pengembalian 30 hari',bagt:'Tas belanja',close:'Tutup',total:'Total',co:'Bayar',c_Necklaces:'Kalung',c_Earrings:'Anting',c_Rings:'Cincin',c_Bracelets:'Gelang',add:'Tambah ke tas',rm:'Hapus',empty:'Tas Anda kosong. Tambahkan perhiasan dari koleksi.',added:' ditambahkan ke tas',co1:'Pembayaran belum terhubung.',co2:'Tambahkan perhiasan ke tas dulu.'}};
+var lang='en';try{lang=localStorage.getItem('lang')||((navigator.language||'').slice(0,2)=='id'?'id':'en')}catch(e){}
+var RATE=18000;
+function fmt(u){return '$'+u}
+function idr(u){return 'Rp '+String(Math.round(u*RATE/10000)*10000).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+function t(k){return (T[lang]&&T[lang][k])||T.en[k]||k}
+function tm(m){return lang!='id'?m:m.replace('elastic-free','tanpa karet').replace('14k gold','emas 14k').replace('14k clasp','kait 14k').replace('silver','perak')}
+function apply(){document.documentElement.lang=lang;
+ [].forEach.call(document.querySelectorAll('[data-i18n]'),function(el){el.innerHTML=t(el.dataset.i18n).replace('{amt}',fmt(150))});
+ document.getElementById('lang').textContent=lang=='en'?'ID':'EN';draw();renderBag()}
+document.getElementById('lang').addEventListener('click',function(){lang=lang=='en'?'id':'en';try{localStorage.setItem('lang',lang)}catch(e){}apply()});
+var items=[
+ {n:'Tide Strand',t:'Necklaces',k:'white',m:'Akoya, 7 mm · 45 cm',p:420},
+ {n:'Dusk Strand',t:'Necklaces',k:'dark',m:'Tahitian, 9 mm · 42 cm',p:690},
+ {n:'Single Drops',t:'Earrings',k:'gold',m:'South Sea, 10 mm · 14k gold',p:540},
+ {n:'Petal Studs',t:'Earrings',k:'pink',m:'Freshwater, 8 mm · silver',p:96},
+ {n:'Halo Ring',t:'Rings',k:'white',m:'Akoya, 8 mm · 14k gold',p:360},
+ {n:'Harbour Ring',t:'Rings',k:'dark',m:'Tahitian, 10 mm · silver',p:240},
+ {n:'Ripple Bracelet',t:'Bracelets',k:'pink',m:'Freshwater, 6 mm · elastic-free',p:130},
+ {n:'Dawn Bracelet',t:'Bracelets',k:'gold',m:'South Sea, 8 mm · 14k clasp',p:480}
+];
+var cats=['Necklaces','Earrings','Rings','Bracelets'],n=0;
+var grid=document.getElementById('cases'),toast=document.getElementById('toast'),tt;
+function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('on')},2200)}
+function draw(){
+ grid.innerHTML=cats.map(function(c){return '<div class="case"><h3>'+t('c_'+c)+'</h3><div class="grid">'+items.filter(function(x){return x.t==c}).map(function(x){
+  return '<article class="card"><div class="art">'+art(x.t,x.k)+'</div><div class="body"><h3>'+x.n+'</h3><span class="meta">'+tm(x.m)+'</span><div class="row"><div class="pr"><strong>'+fmt(x.p)+'</strong><small>'+idr(x.p)+'</small></div><button class="add" type="button" data-n="'+x.n+'">'+t('add')+'</button></div></div></article>'}).join('')+'</div></div>'}).join('');
+}
+
+var cart={},bag=document.getElementById('bag'),veil=document.getElementById('veil'),bl=document.getElementById('bagList');
+function price(nm){return items.filter(function(x){return x.n==nm})[0].p}
+function renderBag(){var ks=Object.keys(cart),tot=0;n=0;
+ bl.innerHTML=ks.length?ks.map(function(k){var q=cart[k];tot+=q*price(k);n+=q;return '<div class="line"><div><b>'+k+'</b><div class="qty"><button type="button" data-a="dec" data-n="'+k+'" aria-label="Fewer">−</button><span>'+q+'</span><button type="button" data-a="inc" data-n="'+k+'" aria-label="More">+</button></div></div><div style="text-align:right">'+fmt(q*price(k))+'<br><small class="idr">'+idr(q*price(k))+'</small><br><button type="button" class="x" data-a="rm" data-n="'+k+'">'+t('rm')+'</button></div></div>'}).join(''):'<p class="empty">'+t('empty')+'</p>';
+ document.getElementById('bagTot').innerHTML=fmt(tot)+'<br><small class="idr">'+idr(tot)+'</small>';document.getElementById('count').textContent=n}
+function openBag(o){bag.classList.toggle('on',o);veil.classList.toggle('on',o)}
+grid.addEventListener('click',function(e){var b=e.target.closest('.add');if(b){var k=b.dataset.n;cart[k]=(cart[k]||0)+1;renderBag();say(k+t('added'))}});
+bl.addEventListener('click',function(e){var a=e.target.dataset.a,k=e.target.dataset.n;if(!a)return;if(a=='inc')cart[k]++;if(a=='dec'&&--cart[k]<1)delete cart[k];if(a=='rm')delete cart[k];renderBag()});
+document.getElementById('bagBtn').addEventListener('click',function(){openBag(true)});
+document.getElementById('bagClose').addEventListener('click',function(){openBag(false)});
+veil.addEventListener('click',function(){openBag(false)});
+document.addEventListener('keydown',function(e){if(e.key=='Escape')openBag(false)});
+document.getElementById('checkout').addEventListener('click',function(){say(n?t('co1'):t('co2'))});
+function view(){var h=location.hash.slice(1);document.body.dataset.view=(h=='shop'||h=='pearls')?h:'home';window.scrollTo(0,0)}
+window.addEventListener('hashchange',view);view();
+var pl=document.querySelectorAll('.bigpearl i'),pi=0;
+if(!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))setInterval(function(){pl[pi].classList.remove('on');pi=(pi+1)%pl.length;pl[pi].classList.add('on')},3200);
+(function(){var v=document.getElementById('seav');if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){v.remove();return}v.muted=true;var r=v.play();if(r&&r.catch)r.catch(function(){})})();
+apply();
+</script>
+</body>
+</html>
