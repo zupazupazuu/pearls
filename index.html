@@ -117,13 +117,17 @@ body[data-view=home] .hero{height:calc(100svh - 4.6rem - env(safe-area-inset-top
 .cover{display:block;width:100%;max-width:420px;aspect-ratio:1;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--surface);margin-bottom:1rem;cursor:zoom-in}
 .cover img,.ph img{width:100%;height:100%;object-fit:cover;display:block}
 .codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:.6rem}
-.code{font:500 1.15rem/1.2 var(--serif);font-variant-numeric:lining-nums;letter-spacing:.03em;color:var(--ink);background:#11225099;border:1px solid var(--line);border-radius:99px;min-height:2.75rem;padding:.4rem .7rem;cursor:pointer;min-width:0;overflow-wrap:anywhere;transition:border-color .15s,background .15s}
+.code{font:500 1.15rem/1.2 var(--serif);font-variant-numeric:lining-nums;letter-spacing:.03em;color:var(--ink);background:#11225099;border:1px solid var(--line);border-radius:14px;min-height:2.75rem;padding:.45rem .25rem;cursor:pointer;min-width:0;overflow-wrap:anywhere;transition:border-color .15s,background .15s}
+.code .c,.cp{display:block}
+.cp{white-space:nowrap;font:400 .85rem/1.3 var(--sans);letter-spacing:0;color:var(--rose);margin-top:.1rem}
+.code.sold .cp{color:var(--muted)}
 .code:hover{border-color:var(--rose)}
 .code.in{border-color:var(--rose);color:var(--rose)}
 .code.sold{opacity:.45;border-style:dashed;cursor:default}
 .code.sold .c{text-decoration:line-through}
 .codes.photos{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.9rem}
-.photos .code{border-radius:10px;padding:0 0 .6rem;overflow:hidden;display:flex;flex-direction:column;gap:.55rem;align-items:center}
+.photos .code{border-radius:10px;padding:0 0 .6rem;overflow:hidden;display:flex;flex-direction:column;align-items:center}
+.photos .ph{margin-bottom:.5rem}
 .ph{display:block;width:100%;aspect-ratio:1;background:linear-gradient(160deg,#1b3470,#0f2050)}
 @media (max-width:600px){.codes{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))}.codes.photos{grid-template-columns:repeat(3,1fr);gap:.5rem}.photos .code{font-size:1rem}}
 .msgbox{color:var(--muted);text-align:center;padding:2rem 0;margin:0}
@@ -194,7 +198,7 @@ body[data-view=home] .hero{height:calc(100svh - 4.6rem - env(safe-area-inset-top
 <section id="shop">
   <a class="back" href="#top" data-i18n="back">← Back</a>
   <h2 id="shopTitle">Coming soon</h2>
-  <p class="lede" data-i18n="collp">Tap a code to see its price, then add it to your bag.</p>
+  <p class="lede" data-i18n="collp">Tap a code to see details and add it to your bag.</p>
   <div id="shopBody">
     <!-- Banner dari Toko Panel > Banner (2 slot, rasio 2:1). Kosong = tidak tampil. -->
     <div id="banner" class="hidden" aria-hidden="true"></div>
@@ -287,7 +291,7 @@ var REGION_DATA = {"Aceh":{"Kabupaten Aceh Selatan":["Bakongan","Bakongan Timur"
 
 /* teks dua bahasa */
 var T={en:{nav_shop:'Shop',nav_types:'Pearl types',bag:'Bag',back:'← Back',h1:'Grown slowly and worn daily.',hp:'Set in copper plated and silver 925.',aff:'I grow slowly, and I shine in my own time. I am calm, radiant and enough.',btn1:'Shop the collection',btn2:'Know your pearls',kyp:'Know your pearls',kypp:'Four types make up most of our work. Each grows differently, so each looks different.',n_ak:'Akoya Pearl',n_ss:'South Sea Pearl',n_th:'Tahitian Pearl',n_fw:'Freshwater Pearl',o_ak:'Japan · Sea',o_ss:'Indonesia & Australia · Sea',o_th:'France · Sea',o_fw:'China · Not from sea',d_ak:'Small, round and mirror-bright. The classic white strand from Japan.',d_ss:'Large with a soft satin glow, in white or golden tones. Grown in warm Australian and Indonesian waters.',d_th:'Naturally dark, with green, peacock and aubergine overtones.',d_fw:'Pink and lavender tints in baroque and oval shapes. Light, durable and kind on price.',bagt:'Your bag',close:'Close',total:'Total',rm:'Remove',
- coll:'The collection',soon:'Coming soon',collp:'Tap a code to see its price, then add it to your bag.',co:'Checkout',empty:'Your bag is empty. Pick a code from the collection.',added:'{c} added to bag',
+ coll:'The collection',soon:'Coming soon',collp:'Tap a code to see details and add it to your bag.',co:'Checkout',empty:'Your bag is empty. Pick a code from the collection.',added:'{c} added to bag',
  loading:'Loading codes…',load_fail:'The codes didn’t load. Check your connection and reload the page.',others:'Others',code:'Code',left:'{n} left',sold:'sold out',sold_toast:'{c} is sold out',
  m_copper:'copper plated',m_silver:'silver 925',stock:'{n} in stock',all_size:' · one size, adjustable',pick_size:'Ring size',size:'size {s}',size_first:'Choose a size first.',qty:'Quantity',less:'Fewer',more:'More',
  add_bag:'Add to bag · {p}',max_bag:'You have the maximum in your bag',bag_note:'JNT shipping is not included. You pay it to the courier on delivery.',closed:'The shop is closed for now.',closed_btn:'Shop is closed',
@@ -297,7 +301,7 @@ var T={en:{nav_shop:'Shop',nav_types:'Pearl types',bag:'Bag',back:'← Back',h1:
  fill_all:'Fill in every field. Only email is optional.',order_fail:'The order didn’t go through. Please try again.',no_server:'Couldn’t reach the shop. Check your connection and try again.',
  done_title:'Order received',pay_line:'<strong>Transfer {p}</strong> in Indonesian Rupiah{u}',pay_proof:'Send your transfer receipt in the admin WhatsApp chat.',done_wa:'Open the admin’s WhatsApp','continue':'Continue shopping'},
 id:{nav_shop:'Belanja',nav_types:'Jenis mutiara',bag:'Tas',back:'← Kembali',h1:'Tumbuh perlahan, untuk dipakai setiap hari.',hp:'Berbahan tembaga berlapis dan perak 925.',aff:'Aku tumbuh perlahan, dan bersinar pada waktuku sendiri. Aku tenang, bercahaya dan cukup.',btn1:'Lihat koleksi',btn2:'Kenali mutiaramu',kyp:'Kenali mutiaramu',kypp:'Empat jenis ini menjadi dasar sebagian besar karya kami. Tiap jenis tumbuh berbeda, jadi tampilannya pun berbeda.',n_ak:'Mutiara Akoya',n_ss:'Mutiara South Sea',n_th:'Mutiara Tahitian',n_fw:'Mutiara Air Tawar',o_ak:'Jepang · Laut',o_ss:'Indonesia & Australia · Laut',o_th:'Prancis · Laut',o_fw:'Tiongkok · Bukan dari laut',d_ak:'Kecil, bulat dan berkilau seperti cermin. Untaian putih klasik dari Jepang.',d_ss:'Besar dengan kilau satin yang lembut, dalam warna putih atau keemasan. Tumbuh di perairan hangat Australia dan Indonesia.',d_th:'Gelap alami, dengan semburat hijau, biru merak dan ungu terong.',d_fw:'Semburat merah muda dan lavender dalam bentuk barok dan oval. Ringan, awet dan ramah di harga.',bagt:'Tas belanja',close:'Tutup',total:'Total',rm:'Hapus',
- coll:'Koleksi',soon:'Segera hadir',collp:'Klik kode untuk melihat harganya, lalu tambahkan ke tas.',co:'Checkout',empty:'Tas masih kosong. Pilih kode dari koleksi.',added:'{c} masuk tas',
+ coll:'Koleksi',soon:'Segera hadir',collp:'Klik kode untuk melihat detail dan menambahkannya ke tas.',co:'Checkout',empty:'Tas masih kosong. Pilih kode dari koleksi.',added:'{c} masuk tas',
  loading:'Memuat kode…',load_fail:'Kode gagal dimuat. Cek koneksi, lalu muat ulang halaman.',others:'Lainnya',code:'Kode',left:'sisa {n}',sold:'habis',sold_toast:'{c} sudah habis',
  m_copper:'tembaga berlapis',m_silver:'perak 925',stock:'Stok {n}',all_size:' · all size, bisa disesuaikan',pick_size:'Ukuran cincin',size:'ukuran {s}',size_first:'Pilih ukuran dulu.',qty:'Jumlah',less:'Kurangi',more:'Tambah',
  add_bag:'Tambah ke tas · {p}',max_bag:'Sudah maksimal di tas',bag_note:'Belum termasuk ongkir JNT. Ongkir dibayar ke kurir saat paket sampai.',closed:'Toko sedang tutup.',closed_btn:'Toko sedang tutup',
@@ -368,8 +372,8 @@ function draw(){
   return '<div class="group">'+(title?'<div class="ghead"><h3>'+esc(title)+'</h3>'+(labels.length==1&&labels[0]?'<span>'+esc(labels[0])+'</span>':'')+'</div>':'')+
    (g.name&&covers[g.name]?'<button type="button" class="cover">'+img(covers[g.name],title)+'</button>':'')+
    '<div class="codes'+(ph?' photos':'')+'">'+g.items.map(function(p){var sold=p.stock<=0;
-    return '<button type="button" class="code'+(sold?' sold':'')+(inBag(p.code)?' in':'')+'" data-code="'+esc(p.code)+'" aria-label="'+esc(t('code')+' '+p.code+(label(p)?', '+label(p):'')+(sold?', '+t('sold'):p.stock<=2?', '+t('left',{n:p.stock}):''))+'"'+(sold?' aria-disabled="true"':'')+'>'+
-     (ph?'<span class="ph">'+(p.photo?img(p.photo,p.code):'')+'</span>':'')+'<span class="c">'+esc(p.code)+'</span></button>'}).join('')+'</div></div>'}).join('')}
+    return '<button type="button" class="code'+(sold?' sold':'')+(inBag(p.code)?' in':'')+'" data-code="'+esc(p.code)+'" aria-label="'+esc(t('code')+' '+p.code+(label(p)?', '+label(p):'')+(sold?'':', '+rp(p.price))+(sold?', '+t('sold'):p.stock<=2?', '+t('left',{n:p.stock}):''))+'"'+(sold?' aria-disabled="true"':'')+'>'+
+     (ph?'<span class="ph">'+(p.photo?img(p.photo,p.code):'')+'</span>':'')+'<span class="c">'+esc(p.code)+'</span><span class="cp">'+(sold?t('sold'):rp(p.price))+'</span></button>'}).join('')+'</div></div>'}).join('')}
 $('cases').addEventListener('click',function(e){
  var c=e.target.closest('.cover');if(c)return zoom(c);
  var b=e.target.closest('.code'),p=b&&byCode[b.dataset.code];if(!p)return;
